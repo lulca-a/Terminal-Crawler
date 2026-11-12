@@ -1,3 +1,4 @@
+package personagem.classe;
 
 public class Guerreiro extends Classe{
     private String nome;

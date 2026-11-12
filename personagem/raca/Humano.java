@@ -1,3 +1,4 @@
+package personagem.raca;
 
 public class Humano extends Raca{
     private String nome = "Humano";

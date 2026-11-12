@@ -1,4 +1,7 @@
+package personagem;
 
+import personagem.classe.Classe;
+import personagem.raca.Raca;
 
 public class Personagem{
     private String nome;

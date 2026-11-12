@@ -1,3 +1,4 @@
+package personagem.classe;
 
 public class Classe{
     private String nome;
@@ -9,13 +10,13 @@ public class Classe{
         this.vida = vida;
         this.armadura = armadura;
     }
-    protected String getNome() {
+    public String getNome() {
         return nome;
     }
-    protected int getArmadura() {
+    public int getArmadura() {
         return armadura;
     }
-    protected int getVida() {
+    public int getVida() {
         return vida;
     }
 

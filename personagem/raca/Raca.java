@@ -1,3 +1,4 @@
+package personagem.raca;
 public class Raca{
     private String nome;
     private String atbBonus;
@@ -6,7 +7,7 @@ public class Raca{
         this.nome = nome;
         this.atbBonus = atbBonus;
     }
-    protected String getNome(){
+    public String getNome(){
         return nome;
 }
     protected String getAtbBonus(){
