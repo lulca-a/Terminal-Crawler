@@ -1,40 +1,50 @@
 package personagem.classe;
 
 public class Classe{
-    private String nome;
-    private int vida;
-    private int armadura; 
-    private int forca;
-    private int destreza;
-    private int inteligencia;
+    private String nome_classe;
+    private int vida_classe;
+    private int armadura_classe; 
+    private int forca_classe;
+    private int destreza_classe;
+    private int inteligencia_classe;
     
     
-    public Classe(String nome,int vida,int armadura,int forca, int destreza, int inteligencia){
-        this.nome = nome;
-        this.vida = vida;
-        this.armadura = armadura;
-        this.forca = forca;
-        this.destreza = destreza;
-        this.inteligencia = inteligencia;
+    public Classe(String nome_classe,int vida_classe,int armadura_classe,int forca_classe, int destreza_classe, int inteligencia_classe){
+        this.nome_classe = nome_classe;
+        this.vida_classe = vida_classe;
+        this.armadura_classe = armadura_classe;
+        this.forca_classe = forca_classe;
+        this.destreza_classe = destreza_classe;
+        this.inteligencia_classe = inteligencia_classe;
     }
     public String getNome() {
-        return nome;
+        return nome_classe;
     }
     public int getArmadura() {
-        return armadura;
+        return armadura_classe;
     }
     public int getVida() {
-        return vida;
+        return vida_classe;
     }
 
-    public void setArmadura(int armadura) {
-        this.armadura = armadura;
+    public void setArmadura(int armadura_classe) {
+        this.armadura_classe = armadura_classe;
     }
-    public void setNome(String nome) {
-        this.nome = nome;
+    public void setNome(String nome_classe) {
+        this.nome_classe = nome_classe;
     }
-    public void setVida(int vida) {
-        this.vida = vida;
+    public void setVida(int vida_classe) {
+        this.vida_classe = vida_classe;
     }
+    public int getDestreza() {
+        return destreza_classe;
+    }
+    public int getForca() {
+        return forca_classe;
+    }
+    public int getInteligencia() {
+        return inteligencia_classe;
+    }
+    
 
 }
