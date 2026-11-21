@@ -1,0 +1,4 @@
+transformar raça e classe em abstratas
+fazer interface do combate
+encontrar uma forma de assosciar tiposubtipo e slot
+Remover a armadura da classe, deve ser dependente do item

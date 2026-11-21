@@ -1,3 +1,5 @@
+package sistemas;
+
 import java.util.HashMap;
 import java.util.Map;;
 public class CatalogoItens{
@@ -9,7 +11,7 @@ public class CatalogoItens{
             "Espada simples", null));
         
         itens.put("malha_puida",
-            new Item("Malha puída", "Equipamento","Armadura", 0, 2, 0,
+            new Item("Malha puída", "Armadura","Torso", 0, 2, 0,
             "Espada simples", null));
         
         itens.put("pocao_cura_pequena",
@@ -17,8 +19,10 @@ public class CatalogoItens{
             "Espada simples", null));
         
         }
+    
     public Item getItem(String id){
-        return itens.get(id);
+         Item i = itens.get(id);
+         return new Item(i);
     }
 }
 
