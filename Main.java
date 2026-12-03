@@ -7,6 +7,7 @@ public class Main{
     public static void main(){        
         Personagem war = new Personagem("Astolfo",new Humano(), new Guerreiro());
         System.out.println(war);
+        war.Mochilha();
            
     }
 }
