@@ -48,15 +48,7 @@ public class Personagem{
         this.equipamentos.put(Slot.MAOESQUERDA, null);
     }
     public void quemSouEu(){
-        System.out.print("Eu sou " + this.nome);
-        System.out.print(" um " + this.classe.getNome());
-        System.out.println(" " + this.raca.getNome());
-        System.out.println("Possuo " + this.vida + " de vida");
-        System.out.println("Possuo " + this.armadura + " de armadura");
-        System.out.println("Meus itens são:");
-        for (Item item : this.inventario) {
-            System.out.println(item.getNome());
-        }
+        
     }
     public void equipar(Item item,Slot Slot){
         String tipo = item.getTipo()[0];
@@ -68,6 +60,15 @@ public class Personagem{
         //se tipo condiz com slot, se slot está vazio 
         
     }
-    
+    public String toString(){
+        return  "Eu sou " + this.nome +" um " + this.classe.getNome() + " " + this.raca.getNome() +
+        "\n Possuo " + this.vida + " de vida" +
+        "\n Possuo " + this.armadura + " de armadura"; 
+
+        // System.out.println("Meus itens são:");
+        // for (Item item : this.inventario) {
+        //     System.out.println(item.getNome());
+        // }
+    }
     
 }

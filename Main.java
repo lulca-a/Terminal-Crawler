@@ -6,7 +6,7 @@ import personagem.raca.Humano;
 public class Main{
     public static void main(){        
         Personagem war = new Personagem("Astolfo",new Humano(), new Guerreiro());
-        war.quemSouEu();
+        System.out.println(war);
            
     }
 }
