@@ -64,11 +64,13 @@ public class Personagem{
         return  "Eu sou " + this.nome +" um " + this.classe.getNome() + " " + this.raca.getNome() +
         "\n Possuo " + this.vida + " de vida" +
         "\n Possuo " + this.armadura + " de armadura"; 
-
-        // System.out.println("Meus itens são:");
-        // for (Item item : this.inventario) {
-        //     System.out.println(item.getNome());
-        // }
     }
     
+    public void Mochilha(){
+        System.out.println("Meus itens são:");
+        for (Item item : this.inventario) {
+            System.out.println(item.getNome());
+        }
+        
+    }
 }
