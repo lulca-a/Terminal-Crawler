@@ -1,5 +1,5 @@
-fazer o try do mohcila
 construir o equipar
+colocar identificador "(equip)" no método da mochila
 testar combate
 criar monstros
 criar exploração

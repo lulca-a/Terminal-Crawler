@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
-public class Personagem{
+public class Personagem {
     private String nome;
     private Raca raca;
     private Classe classe;
@@ -20,7 +20,8 @@ public class Personagem{
     private int inteligencia;
     private ArrayList<Item> inventario = new ArrayList<>();
     private int inventarioTamanho;
-    private enum Slot{
+
+    private enum Slot {
         CABECA,
         TORSO,
         PERNAS,
@@ -29,9 +30,10 @@ public class Personagem{
         MAODIREITA,
         MAOESQUERDA
     }
-    private Map<Slot,Item> equipamentos = new HashMap<>();
-    
-    public Personagem(String nome, Raca Raca, Classe Classe){
+
+    private Map<Slot, Item> equipamentos = new HashMap<>();
+
+    public Personagem(String nome, Raca Raca, Classe Classe) {
         this.nome = nome;
         this.raca = Raca;
         this.classe = Classe;
@@ -50,14 +52,14 @@ public class Personagem{
         this.equipamentos.put(Slot.MAODIREITA, null);
         this.equipamentos.put(Slot.MAOESQUERDA, null);
     }
-    public void quemSouEu(){
-        
+
+    public void quemSouEu() {
+
     }
-    public void equipar(Item item){
-        String slot = ite
-        m.getTipo()[1];
-        
-        if (!this.inventario.contains(item)){
+
+    public void equipar(Item item) {
+        String slot = item.getTipo()[1];
+        if (!this.inventario.contains(item)) {
             System.out.println("Item não está no inventário");
             return;
         }
@@ -73,7 +75,7 @@ public class Personagem{
                 break;
             case "Pernas":
                 this.equipamentos.put(Slot.PERNAS, item);
-                System.out.println("Item equipado!");                
+                System.out.println("Item equipado!");
                 break;
             case "Colar":
                 this.equipamentos.put(Slot.COLAR, item);
@@ -84,17 +86,17 @@ public class Personagem{
                 System.out.println("Item equipado!");
                 break;
             case "Uma mão":
-                if (this.equipamentos.get(Slot.MAODIREITA) == null){
+                if (this.equipamentos.get(Slot.MAODIREITA) == null) {
                     this.equipamentos.put(Slot.MAODIREITA, item);
                     System.out.println("Item equipado!");
                     break;
-                }else if (this.equipamentos.get(Slot.MAOESQUERDA) == null){
+                } else if (this.equipamentos.get(Slot.MAOESQUERDA) == null) {
                     this.equipamentos.put(Slot.MAOESQUERDA, item);
                     System.out.println("Item equipado!");
                     break;
                 }
             case "Duas mãos":
-                if (this.equipamentos.get(Slot.MAODIREITA) == null && this.equipamentos.get(Slot.MAOESQUERDA) == null){
+                if (this.equipamentos.get(Slot.MAODIREITA) == null && this.equipamentos.get(Slot.MAOESQUERDA) == null) {
                     this.equipamentos.put(Slot.MAODIREITA, item);
                     this.equipamentos.put(Slot.MAOESQUERDA, CatalogoItens.getItem("Ocupado"));
                     break;
@@ -103,47 +105,56 @@ public class Personagem{
                 break;
         }
 
-        //se tipo condiz com slot, se slot está vazio 
-        
+        // se tipo condiz com slot, se slot está vazio
+
     }
-    public String toString(){
-        return  "Eu sou " + this.nome +" um " + this.classe.getNome() + " " + this.raca.getNome() +
-        "\n Possuo " + this.vida + " de vida" +
-        "\n Possuo " + this.armadura + " de armadura"; 
+
+    public String toString() {
+        return "Eu sou " + this.nome + " um " + this.classe.getNome() + " " + this.raca.getNome() +
+                "\n Possuo " + this.vida + " de vida" +
+                "\n Possuo " + this.armadura + " de armadura";
     }
-    
-    public Item getInventarioItem(int i){
+
+    public Item getInventarioItem(int i) {
         return this.inventario.get(i);
-        //validar o erro de out of index
+        // validar o erro de out of index
     }
-    public void Mochilha(){
+
+    public void Mochilha() {
         System.out.println("Meus itens são:");
-        for (int i = 0; i <= inventarioTamanho; i++) {
-            
-            System.out.println(i+". "+this.inventario.get(i).getNome());
-            //fazer o try para pegar o out of range, e printar só o número
+        try{
+            for (int i = 0; i < this.inventario.size(); i++) {
+                System.out.println(i + ". " + this.inventario.get(i).getNome());
+            }
+        }catch (IndexOutOfBoundsException e){
+                return;
         }
     }
+
     public int getVida() {
         return this.vida;
     }
-    public void setVida(int vida){
+
+    public void setVida(int vida) {
         this.vida = vida;
     }
-    public int Dano(){
-        int dano = (this.forca + 
+
+    public int Dano() {
+        int dano = (this.forca +
                 this.equipamentos.get(Slot.MAODIREITA).getDano());
-        
-        if (dano<0){
+
+        if (dano < 0) {
             return 0;
-        }else{
+        } else {
             return dano;
         }
     }
-    public int getArmadura(){
+
+    public int getArmadura() {
         return this.armadura;
-    }    
-    public void setArmadura(int armadura){
-     this.armadura = armadura;
-    }    
     }
+
+    public void setArmadura(int armadura) {
+        this.armadura = armadura;
+    }
+}
