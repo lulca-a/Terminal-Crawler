@@ -1,4 +1,5 @@
-Fazer o Singleton do Catálogo de Itens
-fazer interface do combate
-encontrar uma forma de assosciar tiposubtipo e slot
-Remover a armadura da classe, deve ser dependente do item
+fazer o try do mohcila
+construir o equipar
+testar combate
+criar monstros
+criar exploração

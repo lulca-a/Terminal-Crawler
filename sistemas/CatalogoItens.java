@@ -18,6 +18,8 @@ public class CatalogoItens{
             new Item("Poção de cura pequena","Consumível" ,"Poção", 1, 0, 0,
             "Espada simples", null));
             
+            itens.put("Ocupado",
+            new Item(null,null,null,0,0,0,"",null));
         }
 
     private static final CatalogoItens instancia = new CatalogoItens();

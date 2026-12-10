@@ -2,11 +2,13 @@ package personagem;
 
 import personagem.classe.Classe;
 import personagem.raca.Raca;
+import sistemas.CatalogoItens;
 import sistemas.Item;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
+
 public class Personagem{
     private String nome;
     private Raca raca;
@@ -34,10 +36,11 @@ public class Personagem{
         this.raca = Raca;
         this.classe = Classe;
         this.vida = Classe.getVida();
-        this.armadura = Classe.getArmadura();
+        // this.armadura
         this.forca = Classe.getForca();
         this.destreza = Classe.getDestreza();
         this.inteligencia = Classe.getInteligencia();
+        this.inventarioTamanho = 9;
         this.inventario.addAll(Classe.getItensIniciais());
         this.equipamentos.put(Slot.CABECA, null);
         this.equipamentos.put(Slot.TORSO, null);
@@ -50,13 +53,56 @@ public class Personagem{
     public void quemSouEu(){
         
     }
-    public void equipar(Item item,Slot Slot){
-        String tipo = item.getTipo()[0];
+    public void equipar(Item item){
+        String slot = ite
+        m.getTipo()[1];
+        
         if (!this.inventario.contains(item)){
             System.out.println("Item não está no inventário");
             return;
         }
-        this.equipamentos.put(Slot, item);
+
+        switch (slot) {
+            case "Torso":
+                this.equipamentos.put(Slot.TORSO, item);
+                System.out.println("Item equipado!");
+                break;
+            case "Cabeça":
+                this.equipamentos.put(Slot.CABECA, item);
+                System.out.println("Item equipado!");
+                break;
+            case "Pernas":
+                this.equipamentos.put(Slot.PERNAS, item);
+                System.out.println("Item equipado!");                
+                break;
+            case "Colar":
+                this.equipamentos.put(Slot.COLAR, item);
+                System.out.println("Item equipado!");
+                break;
+            case "Anel":
+                this.equipamentos.put(Slot.ANEL, item);
+                System.out.println("Item equipado!");
+                break;
+            case "Uma mão":
+                if (this.equipamentos.get(Slot.MAODIREITA) == null){
+                    this.equipamentos.put(Slot.MAODIREITA, item);
+                    System.out.println("Item equipado!");
+                    break;
+                }else if (this.equipamentos.get(Slot.MAOESQUERDA) == null){
+                    this.equipamentos.put(Slot.MAOESQUERDA, item);
+                    System.out.println("Item equipado!");
+                    break;
+                }
+            case "Duas mãos":
+                if (this.equipamentos.get(Slot.MAODIREITA) == null && this.equipamentos.get(Slot.MAOESQUERDA) == null){
+                    this.equipamentos.put(Slot.MAODIREITA, item);
+                    this.equipamentos.put(Slot.MAOESQUERDA, CatalogoItens.getItem("Ocupado"));
+                    break;
+                }
+            default:
+                break;
+        }
+
         //se tipo condiz com slot, se slot está vazio 
         
     }
@@ -66,11 +112,38 @@ public class Personagem{
         "\n Possuo " + this.armadura + " de armadura"; 
     }
     
+    public Item getInventarioItem(int i){
+        return this.inventario.get(i);
+        //validar o erro de out of index
+    }
     public void Mochilha(){
         System.out.println("Meus itens são:");
-        for (Item item : this.inventario) {
-            System.out.println(item.getNome());
+        for (int i = 0; i <= inventarioTamanho; i++) {
+            
+            System.out.println(i+". "+this.inventario.get(i).getNome());
+            //fazer o try para pegar o out of range, e printar só o número
         }
-        
     }
-}
+    public int getVida() {
+        return this.vida;
+    }
+    public void setVida(int vida){
+        this.vida = vida;
+    }
+    public int Dano(){
+        int dano = (this.forca + 
+                this.equipamentos.get(Slot.MAODIREITA).getDano());
+        
+        if (dano<0){
+            return 0;
+        }else{
+            return dano;
+        }
+    }
+    public int getArmadura(){
+        return this.armadura;
+    }    
+    public void setArmadura(int armadura){
+     this.armadura = armadura;
+    }    
+    }

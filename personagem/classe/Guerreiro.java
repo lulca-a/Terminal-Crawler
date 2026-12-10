@@ -11,7 +11,7 @@ public class Guerreiro extends Classe{
         CatalogoItens.getItem("malha_puida")));
     
     public Guerreiro(){
-        super("Guerreiro",12,13,
+        super("Guerreiro",12,
         3,2,0);
     }
     @Override 
