@@ -4,6 +4,7 @@ import personagem.classe.Classe;
 import personagem.raca.Raca;
 import sistemas.CatalogoItens;
 import sistemas.Item;
+import sistemas.Slots;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -19,19 +20,8 @@ public class Personagem {
     private int destreza;
     private int inteligencia;
     private ArrayList<Item> inventario = new ArrayList<>();
-    private int inventarioTamanho;
 
-    private enum Slot {
-        CABECA,
-        TORSO,
-        PERNAS,
-        COLAR,
-        ANEL,
-        MAODIREITA,
-        MAOESQUERDA
-    }
-
-    private Map<Slot, Item> equipamentos = new HashMap<>();
+    private Map<Slots, Item> equipamentos = new HashMap<>();
 
     public Personagem(String nome, Raca Raca, Classe Classe) {
         this.nome = nome;
@@ -42,71 +32,36 @@ public class Personagem {
         this.forca = Classe.getForca();
         this.destreza = Classe.getDestreza();
         this.inteligencia = Classe.getInteligencia();
-        this.inventarioTamanho = 9;
         this.inventario.addAll(Classe.getItensIniciais());
-        this.equipamentos.put(Slot.CABECA, null);
-        this.equipamentos.put(Slot.TORSO, null);
-        this.equipamentos.put(Slot.PERNAS, null);
-        this.equipamentos.put(Slot.COLAR, null);
-        this.equipamentos.put(Slot.ANEL, null);
-        this.equipamentos.put(Slot.MAODIREITA, null);
-        this.equipamentos.put(Slot.MAOESQUERDA, null);
+        this.equipamentos.put(Slots.CABECA, null);
+        this.equipamentos.put(Slots.TORSO, null);
+        this.equipamentos.put(Slots.PERNAS, null);
+        this.equipamentos.put(Slots.COLAR, null);
+        this.equipamentos.put(Slots.ANEL, null);
+        this.equipamentos.put(Slots.MAOPRINCIPAL, null);
+        this.equipamentos.put(Slots.MAOSECUNDARIA, null);
     }
 
     public void quemSouEu() {
 
     }
 
-    public void equipar(Item item) {
-        String slot = item.getTipo()[1];
-        if (!this.inventario.contains(item)) {
-            System.out.println("Item não está no inventário");
-            return;
+    public void equipar(int itemIndex) {
+        try {
+            Item item = this.inventario.get(itemIndex);
+            Slots s = item.getSlot();
+            if (this.equipamentos.get(s) != null) {//caso haja um equipamento no slot
+                if (s == DUASMAOS)
+                this.inventario.add(this.equipamentos.get(s));
+                this.equipamentos.put(s, item);
+
+            } else {//caso de slot vazio
+                this.equipamentos.put(s, item);
+                this.inventario.remove(itemIndex);
+            }
+        } catch (IndexOutOfBoundsException e) {
+            System.out.println("Sem item nesse espaço");
         }
-
-        switch (slot) {
-            case "Torso":
-                this.equipamentos.put(Slot.TORSO, item);
-                System.out.println("Item equipado!");
-                break;
-            case "Cabeça":
-                this.equipamentos.put(Slot.CABECA, item);
-                System.out.println("Item equipado!");
-                break;
-            case "Pernas":
-                this.equipamentos.put(Slot.PERNAS, item);
-                System.out.println("Item equipado!");
-                break;
-            case "Colar":
-                this.equipamentos.put(Slot.COLAR, item);
-                System.out.println("Item equipado!");
-                break;
-            case "Anel":
-                this.equipamentos.put(Slot.ANEL, item);
-                System.out.println("Item equipado!");
-                break;
-            case "Uma mão":
-                if (this.equipamentos.get(Slot.MAODIREITA) == null) {
-                    this.equipamentos.put(Slot.MAODIREITA, item);
-                    System.out.println("Item equipado!");
-                    break;
-                } else if (this.equipamentos.get(Slot.MAOESQUERDA) == null) {
-                    this.equipamentos.put(Slot.MAOESQUERDA, item);
-                    System.out.println("Item equipado!");
-                    break;
-                }
-            case "Duas mãos":
-                if (this.equipamentos.get(Slot.MAODIREITA) == null && this.equipamentos.get(Slot.MAOESQUERDA) == null) {
-                    this.equipamentos.put(Slot.MAODIREITA, item);
-                    this.equipamentos.put(Slot.MAOESQUERDA, CatalogoItens.getItem("Ocupado"));
-                    break;
-                }
-            default:
-                break;
-        }
-
-        // se tipo condiz com slot, se slot está vazio
-
     }
 
     public String toString() {
@@ -122,12 +77,18 @@ public class Personagem {
 
     public void Mochilha() {
         System.out.println("Meus itens são:");
-        try{
+        try {
             for (int i = 0; i < this.inventario.size(); i++) {
                 System.out.println(i + ". " + this.inventario.get(i).getNome());
             }
-        }catch (IndexOutOfBoundsException e){
-                return;
+            for (Slots s : this.equipamentos.keySet()) {
+                if (this.equipamentos.get(s) != null) {
+                    System.out.println(this.equipamentos.get(s).getNome() + " (" + s + ")");
+                }
+            }
+            System.out.println("=============================================");
+        } catch (IndexOutOfBoundsException e) {
+            return;
         }
     }
 
@@ -141,7 +102,7 @@ public class Personagem {
 
     public int Dano() {
         int dano = (this.forca +
-                this.equipamentos.get(Slot.MAODIREITA).getDano());
+                this.equipamentos.get(Slots.MAOPRINCIPAL).getDano());
 
         if (dano < 0) {
             return 0;

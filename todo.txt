@@ -1,5 +1,4 @@
-construir o equipar
-colocar identificador "(equip)" no método da mochila
+elaborar situação de equipar arma de duas mãos
 testar combate
 criar monstros
 criar exploração

@@ -2,18 +2,18 @@ package sistemas;
 public class Item{
     private String nome;
     private String tipo;
-    private String subtipo;
+    private Slots slot;
     private int dano;
     private int armadura;
     private int cura;
     private String descricao;
     private String historia;
 
-    public Item(String nome,String tipo,String subtipo,int dano,int armadura,int cura,String descricao,String historia){
-    //criação normal do item para ser inserido no Map do CatálogoItens    
+    public Item(String nome,String tipo,Slots slot,int dano,int armadura,int cura,String descricao,String historia){
+    //criação normal do item para ser inserido no Map do CatálogoItens
         this.nome = nome;
         this.tipo = tipo;
-        this.subtipo = subtipo;
+        this.slot = slot;
         this.dano = dano;
         this.armadura = armadura;
         this.descricao = descricao;
@@ -22,8 +22,8 @@ public class Item{
     public Item(Item i){
     //cópia da instancia de um item para que ele seja unico qunado na mão do jogador
         this.nome = i.getNome();
-        this.tipo = i.getTipo()[0];
-        this.subtipo = i.getTipo()[1];
+        this.tipo = i.getTipo();
+        this.slot = i.getSlot();
         this.dano = i.getDano();
         this.armadura =i.getArmadura();
         this.descricao = i.getDescricao();
@@ -47,8 +47,10 @@ public class Item{
     public String getNome() {
         return nome;
     }
-    public String[] getTipo() {
-        return new String[]{tipo,subtipo};
+    public String getTipo() {
+        return tipo;
     }
-    
+    public Slots getSlot(){
+        return slot;
+    }
 }
