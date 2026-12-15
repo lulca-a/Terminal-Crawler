@@ -51,10 +51,12 @@ public class Personagem {
             Item item = this.inventario.get(itemIndex);
             Slots s = item.getSlot();
             if (this.equipamentos.get(s) != null) {//caso haja um equipamento no slot
-                if (s == DUASMAOS)
+                if (s == Slots.DUASMAOS){
+
+                }else{
                 this.inventario.add(this.equipamentos.get(s));
                 this.equipamentos.put(s, item);
-
+                }
             } else {//caso de slot vazio
                 this.equipamentos.put(s, item);
                 this.inventario.remove(itemIndex);
