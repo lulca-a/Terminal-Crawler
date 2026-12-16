@@ -1,4 +1,8 @@
-elaborar situação de equipar arma de duas mãos
+criar personagem.saque()
 testar combate
+
 criar monstros
+criar catálogode monstros
+
 criar exploração
+tratar a exceção de item não existir no catálogo

@@ -9,7 +9,8 @@ public class Main {
         System.out.println(war);
         war.Mochilha();
         war.equipar(0);
-        war.equipar(0);
+        war.Mochilha();
+        war.equipar(1);
         war.Mochilha();
 
     }

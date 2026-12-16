@@ -9,6 +9,7 @@ import sistemas.Slots;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 
 public class Personagem {
     private String nome;
@@ -33,35 +34,45 @@ public class Personagem {
         this.destreza = Classe.getDestreza();
         this.inteligencia = Classe.getInteligencia();
         this.inventario.addAll(Classe.getItensIniciais());
-        this.equipamentos.put(Slots.CABECA, null);
-        this.equipamentos.put(Slots.TORSO, null);
-        this.equipamentos.put(Slots.PERNAS, null);
-        this.equipamentos.put(Slots.COLAR, null);
-        this.equipamentos.put(Slots.ANEL, null);
-        this.equipamentos.put(Slots.MAOPRINCIPAL, null);
-        this.equipamentos.put(Slots.MAOSECUNDARIA, null);
-    }
-
-    public void quemSouEu() {
-
+        for (Slots s : Slots.values()) {
+            this.equipamentos.put(s, null);
+        }
     }
 
     public void equipar(int itemIndex) {
         try {
             Item item = this.inventario.get(itemIndex);
             Slots s = item.getSlot();
-            if (this.equipamentos.get(s) != null) {//caso haja um equipamento no slot
-                if (s == Slots.DUASMAOS){
 
-                }else{
-                this.inventario.add(this.equipamentos.get(s));
-                this.equipamentos.put(s, item);
+            if (item.getduasmaos()) {
+                if (this.equipamentos.get(s) != null) {
+                    this.inventario.remove(itemIndex);
+                    
+                    Optional.ofNullable(this.equipamentos.get(Slots.MAOPRINCIPAL)).ifPresent(this.inventario::add);
+                    Optional.ofNullable(this.equipamentos.get(Slots.MAOSECUNDARIA)).ifPresent(this.inventario::add);
+                    
+                    this.equipamentos.put(Slots.MAOPRINCIPAL, item);
+                    this.equipamentos.put(Slots.MAOSECUNDARIA, null);
+
+
+                } else {
+                    this.equipamentos.put(Slots.MAOPRINCIPAL, item);
+                    this.equipamentos.put(Slots.MAOSECUNDARIA, null);
+                    this.inventario.remove(itemIndex);
                 }
-            } else {//caso de slot vazio
-                this.equipamentos.put(s, item);
-                this.inventario.remove(itemIndex);
+            } else {
+                if (this.equipamentos.get(s) != null) {
+                    this.inventario.add(this.equipamentos.get(s));
+                    this.equipamentos.put(s, item);
+                } else {
+                    this.inventario.remove(itemIndex);
+                    this.equipamentos.put(s, item);
+                }
+                // Optional.ofNullable(this.equipamentos.get(s)).ifPresent(this.inventario::remove(itemIndex));
             }
-        } catch (IndexOutOfBoundsException e) {
+        } catch (
+
+        IndexOutOfBoundsException e) {
             System.out.println("Sem item nesse espaço");
         }
     }

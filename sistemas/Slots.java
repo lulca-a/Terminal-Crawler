@@ -7,7 +7,6 @@ public enum Slots {
         COLAR,
         ANEL,
         MAOPRINCIPAL,
-        MAOSECUNDARIA,
-        DUASMAOS
+        MAOSECUNDARIA
 }
 
