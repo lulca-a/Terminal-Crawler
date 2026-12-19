@@ -19,8 +19,12 @@ The project is on very early phases.
 - inspect
 
 2. Create the combat system
+    - Probably will be inspired on He Is Coming
 3. Create exploration system
+    - FHS, problably
 4. Create progress system
+    - lvl up
+    - Enemy progression
 5. Create UI
 6. Create CLI commands
 

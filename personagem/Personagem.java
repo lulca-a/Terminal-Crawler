@@ -92,6 +92,20 @@ public class Personagem {
         }
     }
 
+    public void saque(Item i) {
+        this.inventario.add(i);
+    }
+
+    public void descartar(int itemIndex) {
+        try {
+            // Item i = this.inventario.get(itemIndex);
+            // System.out.println("Tem certeza que deseja descartar "+ i.getNome() + " ?");
+            this.inventario.remove(itemIndex);
+        } catch (IndexOutOfBoundsException e) {
+            System.out.println("Item inexistente");
+        }
+    }
+
     public String toString() {
         return "Eu sou " + this.nome + " um " + this.classe.getNome() + " " + this.raca.getNome() +
                 "\n Possuo " + this.vida + " de vida" +
@@ -107,7 +121,7 @@ public class Personagem {
     }
 
     public int getDano() {
-        //criar atributo principal da arma, será usada como requisito
+        // criar atributo principal da arma, será usada como requisito
         int dano = (this.forca +
                 this.equipamentos.get(Slots.MAOPRINCIPAL).getDano() +
                 this.equipamentos.get(Slots.MAOSECUNDARIA).getDano());
