@@ -75,13 +75,7 @@ public class Personagem {
         }
     }
 
-    public String toString() {
-        return "Eu sou " + this.nome + " um " + this.classe.getNome() + " " + this.raca.getNome() +
-                "\n Possuo " + this.vida + " de vida" +
-                "\n Possuo " + this.armadura + " de armadura";
-    }
-
-    public void Mochilha() {
+    public void mochilha() {
         System.out.println("Meus itens são:");
         try {
             for (int i = 0; i < this.inventario.size(); i++) {
@@ -98,6 +92,12 @@ public class Personagem {
         }
     }
 
+    public String toString() {
+        return "Eu sou " + this.nome + " um " + this.classe.getNome() + " " + this.raca.getNome() +
+                "\n Possuo " + this.vida + " de vida" +
+                "\n Possuo " + this.armadura + " de armadura";
+    }
+
     public int getVida() {
         return this.vida;
     }
@@ -106,9 +106,11 @@ public class Personagem {
         this.vida = vida;
     }
 
-    public int Dano() {
+    public int getDano() {
+        //criar atributo principal da arma, será usada como requisito
         int dano = (this.forca +
-                this.equipamentos.get(Slots.MAOPRINCIPAL).getDano());
+                this.equipamentos.get(Slots.MAOPRINCIPAL).getDano() +
+                this.equipamentos.get(Slots.MAOSECUNDARIA).getDano());
 
         if (dano < 0) {
             return 0;

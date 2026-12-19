@@ -14,7 +14,7 @@ public class Combate {
             return;
         }
         // get dano
-        int dano_bruto = atacante.Dano();
+        int dano_bruto = atacante.getDano();
         // get armor
         int armor = defensor.getArmadura();
         int vida = defensor.getVida();
