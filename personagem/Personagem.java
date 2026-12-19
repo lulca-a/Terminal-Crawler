@@ -2,7 +2,6 @@ package personagem;
 
 import personagem.classe.Classe;
 import personagem.raca.Raca;
-import sistemas.CatalogoItens;
 import sistemas.Item;
 import sistemas.Slots;
 
@@ -47,13 +46,12 @@ public class Personagem {
             if (item.getduasmaos()) {
                 if (this.equipamentos.get(s) != null) {
                     this.inventario.remove(itemIndex);
-                    
+
                     Optional.ofNullable(this.equipamentos.get(Slots.MAOPRINCIPAL)).ifPresent(this.inventario::add);
                     Optional.ofNullable(this.equipamentos.get(Slots.MAOSECUNDARIA)).ifPresent(this.inventario::add);
-                    
+
                     this.equipamentos.put(Slots.MAOPRINCIPAL, item);
                     this.equipamentos.put(Slots.MAOSECUNDARIA, null);
-
 
                 } else {
                     this.equipamentos.put(Slots.MAOPRINCIPAL, item);
@@ -81,11 +79,6 @@ public class Personagem {
         return "Eu sou " + this.nome + " um " + this.classe.getNome() + " " + this.raca.getNome() +
                 "\n Possuo " + this.vida + " de vida" +
                 "\n Possuo " + this.armadura + " de armadura";
-    }
-
-    public Item getInventarioItem(int i) {
-        return this.inventario.get(i);
-        // validar o erro de out of index
     }
 
     public void Mochilha() {
