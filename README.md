@@ -10,10 +10,14 @@ The project is on very early phases.
 
 - JAVA : This project is aimed ot be 100% JAVA, as it is my learning project
 
+### Combat System
+
+The combat will run as an autobattler. 
+When player is atacking, the game will read what he has on the player's hand and compute the damage and efects on himslef or others.
+When player is getting atacked, the game wil read what the player is currently gear and compute armor, defense and efects on himself or others
 ### Roadmap
 
 1. Create all basic character actions
-- loot
 - damage
 - talk
 - inspect

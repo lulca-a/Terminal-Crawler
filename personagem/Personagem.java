@@ -2,6 +2,7 @@ package personagem;
 
 import personagem.classe.Classe;
 import personagem.raca.Raca;
+import sistemas.Atributo;
 import sistemas.Item;
 import sistemas.Slots;
 
@@ -16,9 +17,7 @@ public class Personagem {
     private Classe classe;
     private int vida;
     private int armadura;
-    private int forca;
-    private int destreza;
-    private int inteligencia;
+    private Map<Atributo,Integer> atributos = new HashMap<>();
     private ArrayList<Item> inventario = new ArrayList<>();
 
     private Map<Slots, Item> equipamentos = new HashMap<>();
@@ -28,10 +27,10 @@ public class Personagem {
         this.raca = Raca;
         this.classe = Classe;
         this.vida = Classe.getVida();
-        // this.armadura
-        this.forca = Classe.getForca();
-        this.destreza = Classe.getDestreza();
-        this.inteligencia = Classe.getInteligencia();
+
+        this.atributos.put(Atributo.FORCA, Classe.getForca());
+        this.atributos.put(Atributo.DESTREZA, Classe.getDestreza());
+        this.atributos.put(Atributo.INTELIGENCIA, Classe.getInteligencia());
         this.inventario.addAll(Classe.getItensIniciais());
         for (Slots s : Slots.values()) {
             this.equipamentos.put(s, null);
@@ -98,8 +97,6 @@ public class Personagem {
 
     public void descartar(int itemIndex) {
         try {
-            // Item i = this.inventario.get(itemIndex);
-            // System.out.println("Tem certeza que deseja descartar "+ i.getNome() + " ?");
             this.inventario.remove(itemIndex);
         } catch (IndexOutOfBoundsException e) {
             System.out.println("Item inexistente");

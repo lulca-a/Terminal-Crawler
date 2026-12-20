@@ -9,8 +9,9 @@ public class Item{
     private String descricao;
     private String historia;
     private boolean duasmaos;
+    private Atributos atributos;
 
-    public Item(String nome,String tipo,Slots slot,boolean duasmaos,int dano,int armadura,int cura,String descricao,String historia){
+    public Item(String nome,String tipo,Atributos atb,Slots slot,boolean duasmaos,int dano,int armadura,int cura,String descricao,String historia){
     //criação normal do item para ser inserido no Map do CatálogoItens
         this.nome = nome;
         this.tipo = tipo;
@@ -20,6 +21,7 @@ public class Item{
         this.descricao = descricao;
         this.historia = historia;
         this.duasmaos = duasmaos;
+        this.atributos = atb;
     }
     public Item(Item i){
     //cópia da instancia de um item para que ele seja unico qunado na mão do jogador
@@ -31,6 +33,9 @@ public class Item{
         this.descricao = i.getDescricao();
         this.historia = i.getHistoria();
         this.duasmaos = i.getduasmaos();
+    }
+    public Atributos getAtributos() {
+        return atributos;
     }
     public int getArmadura() {
         return armadura;

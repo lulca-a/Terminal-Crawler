@@ -8,18 +8,18 @@ public class CatalogoItens {
 
     private CatalogoItens() {
         itens.put("espada_madeira",
-                new Item("Espada de madeira", "Arma",Slots.MAOPRINCIPAL,false, 1, 0, 0,
+                new Item("Espada de madeira", "Arma",null,Slots.MAOPRINCIPAL,false, 1, 0, 0,
                         "Espada simples", null));
 
         itens.put("malha_puida",
-                new Item("Malha puída", "Armadura", Slots.TORSO,false, 0, 2, 0,
+                new Item("Malha puída", "Armadura",null, Slots.TORSO,false, 0, 2, 0,
                         "Espada simples", null));
 
         itens.put("pocao_cura_pequena",
-                new Item("Poção de cura pequena", "Consumível", null,false, 1, 0, 0,
+                new Item("Poção de cura pequena", "Consumível",null, null,false, 1, 0, 0,
                         "Espada simples", null));
         itens.put("clava_grande",
-                new Item("Clava Grande","Arma",Slots.MAOPRINCIPAL,true,3,0,0,
+                new Item("Clava Grande","Arma",Atributos.FORCA,Slots.MAOPRINCIPAL,true,3,0,0,
                 "Uma clava grande","é uma baita clava"));
     }
     private static final CatalogoItens instancia = new CatalogoItens();
