@@ -2,7 +2,7 @@ package personagem;
 
 import personagem.classe.Classe;
 import personagem.raca.Raca;
-import sistemas.Atributo;
+import sistemas.Atributos;
 import sistemas.Item;
 import sistemas.Slots;
 
@@ -17,7 +17,7 @@ public class Personagem {
     private Classe classe;
     private int vida;
     private int armadura;
-    private Map<Atributo,Integer> atributos = new HashMap<>();
+    private Map<Atributos,Integer> atributos = new HashMap<>();
     private ArrayList<Item> inventario = new ArrayList<>();
 
     private Map<Slots, Item> equipamentos = new HashMap<>();
@@ -28,9 +28,9 @@ public class Personagem {
         this.classe = Classe;
         this.vida = Classe.getVida();
 
-        this.atributos.put(Atributo.FORCA, Classe.getForca());
-        this.atributos.put(Atributo.DESTREZA, Classe.getDestreza());
-        this.atributos.put(Atributo.INTELIGENCIA, Classe.getInteligencia());
+        this.atributos.put(Atributos.FORCA, Classe.getForca());
+        this.atributos.put(Atributos.DESTREZA, Classe.getDestreza());
+        this.atributos.put(Atributos.INTELIGENCIA, Classe.getInteligencia());
         this.inventario.addAll(Classe.getItensIniciais());
         for (Slots s : Slots.values()) {
             this.equipamentos.put(s, null);
@@ -118,8 +118,12 @@ public class Personagem {
     }
 
     public int getDano() {
-        // criar atributo principal da arma, será usada como requisito
-        int dano = (this.forca +
+        // get atb
+        // aplica efeitos
+        // soma
+        // retorna
+
+        int dano = (
                 this.equipamentos.get(Slots.MAOPRINCIPAL).getDano() +
                 this.equipamentos.get(Slots.MAOSECUNDARIA).getDano());
 
