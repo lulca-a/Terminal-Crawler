@@ -2,7 +2,6 @@ package personagem;
 
 import personagem.classe.Classe;
 import personagem.raca.Raca;
-import sistemas.Atributos;
 import sistemas.Item;
 import sistemas.Slots;
 
@@ -17,7 +16,9 @@ public class Personagem {
     private Classe classe;
     private int vida;
     private int armadura;
-    private Map<Atributos,Integer> atributos = new HashMap<>();
+    private int forca;
+    private int destreza;
+    private int inteligencia;
     private ArrayList<Item> inventario = new ArrayList<>();
 
     private Map<Slots, Item> equipamentos = new HashMap<>();
@@ -27,10 +28,10 @@ public class Personagem {
         this.raca = Raca;
         this.classe = Classe;
         this.vida = Classe.getVida();
-
-        this.atributos.put(Atributos.FORCA, Classe.getForca());
-        this.atributos.put(Atributos.DESTREZA, Classe.getDestreza());
-        this.atributos.put(Atributos.INTELIGENCIA, Classe.getInteligencia());
+        // this.armadura
+        this.forca = Classe.getForca();
+        this.destreza = Classe.getDestreza();
+        this.inteligencia = Classe.getInteligencia();
         this.inventario.addAll(Classe.getItensIniciais());
         for (Slots s : Slots.values()) {
             this.equipamentos.put(s, null);
@@ -97,6 +98,8 @@ public class Personagem {
 
     public void descartar(int itemIndex) {
         try {
+            // Item i = this.inventario.get(itemIndex);
+            // System.out.println("Tem certeza que deseja descartar "+ i.getNome() + " ?");
             this.inventario.remove(itemIndex);
         } catch (IndexOutOfBoundsException e) {
             System.out.println("Item inexistente");
@@ -118,12 +121,8 @@ public class Personagem {
     }
 
     public int getDano() {
-        // get atb
-        // aplica efeitos
-        // soma
-        // retorna
-
-        int dano = (
+        // criar atributo principal da arma, será usada como requisito
+        int dano = (this.forca +
                 this.equipamentos.get(Slots.MAOPRINCIPAL).getDano() +
                 this.equipamentos.get(Slots.MAOSECUNDARIA).getDano());
 

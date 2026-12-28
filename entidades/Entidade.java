@@ -1,45 +1,66 @@
-
-import java.lang.reflect.Array;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
+package entidades;
 
 import sistemas.Atributos;
 import sistemas.Item;
-
+import java.util.Random;
+import java.lang.reflect.Array;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
-public abstract class Entidade {
-    
+public class Entidade {
+
     private String nome;
     private int vida;
     private int dano;
     private int armadura;
+    private boolean agressivo;
+    private Map<String, String> falas = new HashMap<>();
+    private ArrayList<Item> dropList;
 
-    private Map<String,String> falas = new HashMap<>();
-    private ArrayList<Item> inventario = new ArrayList<>();
-
-    public Entidade(String nome,int vida,int dano, int armadura){
-    this.nome =nome;
-    this.vida=vida;
-    this.dano = dano;
-    this.armadura = armadura;
+    public Entidade(String nome, int vida, int dano, int armadura, boolean agressivo,Item[] drops) {
+        this.nome = nome;
+        this.vida = vida;
+        this.dano = dano;
+        this.armadura = armadura;
+        this.agressivo = agressivo;
+        this.dropList = new ArrayList<>(Arrays.asList(drops));
     }
 
-    public void addFalas(String titulo, String frase){
-    this.falas.put(titulo,frase);
+    public void addDrop(Item i){
+        this.dropList.add(i);
     }
 
-    public int getArmadura(){
+    public void addFalas(String titulo, String frase) {
+        this.falas.put(titulo, frase);
+    }
+
+    public void getFalas(String titulo) {
+        this.falas.get(titulo);
+    }
+
+    public int getArmadura() {
         return this.armadura;
     }
-    public int getVida(){
+
+    public int getVida() {
         return this.vida;
     }
-    public int getDano(){
+
+    public int getDano() {
         return this.dano;
     }
-    public String getNome(){
+
+    public String getNome() {
         return this.nome;
+    }
+
+    public Item Drop(){
+    Random random = new Random();
+    Item i = this.dropList.get(random.nextInt(dropList.size()));
+    System.out.println("O item " + i.getNome() + " caiu de " + this.getNome());
+    return i;
     }
 }

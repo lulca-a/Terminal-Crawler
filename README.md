@@ -6,15 +6,21 @@ A RPG, but you play it with CLI commands, but its also an autobattler, and like.
 
 The project is on very early phases.
 
+
+## How to run
+
+I am yet to discover.
+
 ### Technologies
 
-- JAVA : This project is aimed ot be 100% JAVA, as it is my learning project
+- JAVA : This project is aimed to be 100% JAVA, as it is my learning project.
 
 ### Combat System
 
-The combat will run as an autobattler. 
+The combat will run as an autobattler.
 When player is atacking, the game will read what he has on the player's hand and compute the damage and efects on himslef or others.
 When player is getting atacked, the game wil read what the player is currently gear and compute armor, defense and efects on himself or others
+
 ### Roadmap
 
 1. Create all basic character actions
@@ -23,12 +29,15 @@ When player is getting atacked, the game wil read what the player is currently g
 - inspect
 
 2. Create the combat system
-    - Probably will be inspired on He Is Coming
+
 3. Create exploration system
     - FHS, problably
+
 4. Create progress system
     - lvl up
     - Enemy progression
+
 5. Create UI
+
 6. Create CLI commands
 
