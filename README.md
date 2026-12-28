@@ -2,14 +2,44 @@
 
 A RPG, but you play it with CLI commands, but its also an autobattler, and like... a Dugeon Crawler?, but it's also a ASCI game, and a Roguelike, maybe...
 
-## Development
-
-The project is on very early phases.
 
 
 ## How to run
 
 I am yet to discover.
+
+
+## Development
+
+The project is on very early phases.
+
+### Roadmap
+
+1. Create all basic character actions
+    - [x] loot
+    - [x] look inventory
+    - [x] discard
+    - [x] whoami
+    - [x] equip
+    - [ ] unequip
+    - [ ] damage
+    - [ ] talk
+    - [ ] inspect
+
+2. Create the combat system
+    - [x] create character .class
+    - [x] create entity .class
+
+3. Create exploration system
+    - [ ] FHS, problably
+
+4. Create progress system
+    - [ ] lvl up
+    - [ ] Enemy progression
+
+5. Create UI
+
+6. Create CLI commands
 
 ### Technologies
 
@@ -20,24 +50,3 @@ I am yet to discover.
 The combat will run as an autobattler.
 When player is atacking, the game will read what he has on the player's hand and compute the damage and efects on himslef or others.
 When player is getting atacked, the game wil read what the player is currently gear and compute armor, defense and efects on himself or others
-
-### Roadmap
-
-1. Create all basic character actions
-- damage
-- talk
-- inspect
-
-2. Create the combat system
-
-3. Create exploration system
-    - FHS, problably
-
-4. Create progress system
-    - lvl up
-    - Enemy progression
-
-5. Create UI
-
-6. Create CLI commands
-

@@ -1,0 +1,5 @@
+- [] testar combate
+- [] criar catálogo de inimigos
+- [] criar catálogo de npcs
+- [] criar exploração
+- [] tratar a exceção de item não existir no catálogo
