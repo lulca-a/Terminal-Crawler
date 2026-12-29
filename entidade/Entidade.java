@@ -1,5 +1,4 @@
-package entidades;
-
+package entidade;
 import sistemas.Atributos;
 import sistemas.Item;
 import java.util.Random;
@@ -26,9 +25,12 @@ public class Entidade {
         this.dano = dano;
         this.armadura = armadura;
         this.agressivo = agressivo;
-        this.dropList = new ArrayList<>(Arrays.asList(drops));
+        this.dropList = new ArrayList<>();
     }
-
+    @Override
+    public String toString(){
+        return ("Este é " + this.nome);  
+    }
     public void addDrop(Item i){
         this.dropList.add(i);
     }
@@ -58,9 +60,11 @@ public class Entidade {
     }
 
     public Item Drop(){
+    // No futuro será necessário refinar o dropchance
     Random random = new Random();
     Item i = this.dropList.get(random.nextInt(dropList.size()));
     System.out.println("O item " + i.getNome() + " caiu de " + this.getNome());
     return i;
+        
     }
 }
