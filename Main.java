@@ -3,6 +3,7 @@ import personagem.Personagem;
 import personagem.classe.Guerreiro;
 import personagem.raca.Humano;
 import sistemas.CatalogoItens;
+import sistemas.Item;
 
 public class Main {
     public static void main() {
@@ -10,10 +11,8 @@ public class Main {
         System.out.println(war);
         war.mochilha();
         Entidade fazendeiro = new Entidade(
-            "Johnatan", 5, 1, 1,false,null);
+            "Johnatan", 5, 1, 1,false);
         System.out.println(fazendeiro);
-        fazendeiro.addDrop(CatalogoItens.getItem("malha_puida"));
-        fazendeiro.addDrop(CatalogoItens.getItem("espada_madeira"));
         fazendeiro.Drop();
     }
 }

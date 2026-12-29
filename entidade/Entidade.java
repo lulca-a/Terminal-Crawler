@@ -19,13 +19,18 @@ public class Entidade {
     private Map<String, String> falas = new HashMap<>();
     private ArrayList<Item> dropList;
 
-    public Entidade(String nome, int vida, int dano, int armadura, boolean agressivo,Item[] drops) {
+    public Entidade(String nome, int vida, int dano, int armadura, boolean agressivo,Item... drops) {
         this.nome = nome;
         this.vida = vida;
         this.dano = dano;
         this.armadura = armadura;
         this.agressivo = agressivo;
-        this.dropList = new ArrayList<>();
+        if (drops == null){
+            this.dropList = new ArrayList<>();
+        }else{
+            this.dropList = new ArrayList<>(Arrays.asList(drops));
+        }
+
     }
     @Override
     public String toString(){
@@ -61,6 +66,10 @@ public class Entidade {
 
     public Item Drop(){
     // No futuro será necessário refinar o dropchance
+    if (this.dropList.size() == 0){
+        System.out.println("Nada cai de " + this.getNome());
+        return null;
+    }
     Random random = new Random();
     Item i = this.dropList.get(random.nextInt(dropList.size()));
     System.out.println("O item " + i.getNome() + " caiu de " + this.getNome());
