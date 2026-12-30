@@ -2,13 +2,13 @@ package personagem.classe;
 
 import java.util.ArrayList;
 import java.util.List;
-import sistemas.CatalogoItens;
+import sistemas.catItens;
 import sistemas.Item;
 
 public class Guerreiro extends Classe {
     private ArrayList<Item> ItensIniciais = new ArrayList<>(
-            List.of(CatalogoItens.getItem("espada_madeira"),
-                    CatalogoItens.getItem("malha_puida")));
+            List.of(catItens.get("espada_madeira"),
+                    catItens.get("malha_puida")));
 
     public Guerreiro() {
         super("Guerreiro", 12,

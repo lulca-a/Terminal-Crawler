@@ -41,6 +41,8 @@ The project is on very early phases.
 
 6. Create CLI commands
 
+7. Create dropchance system
+
 ### Technologies
 
 - JAVA : This project is aimed to be 100% JAVA, as it is my learning project.

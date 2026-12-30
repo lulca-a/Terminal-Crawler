@@ -3,10 +3,10 @@ package sistemas;
 import java.util.HashMap;
 import java.util.Map;;
 
-public class CatalogoItens {
+public class catItens {
     private static Map<String, Item> itens = new HashMap<>();
 
-    private CatalogoItens() {
+    private catItens() {
         itens.put("espada_madeira",
                 new Item("Espada de madeira", "Arma",null,Slots.MAOPRINCIPAL,false, 1, 0, 0,
                         "Espada simples", null));
@@ -18,17 +18,18 @@ public class CatalogoItens {
         itens.put("pocao_cura_pequena",
                 new Item("Poção de cura pequena", "Consumível",null, null,false, 1, 0, 0,
                         "Espada simples", null));
+        
         itens.put("clava_grande",
                 new Item("Clava Grande","Arma",Atributos.FORCA,Slots.MAOPRINCIPAL,true,3,0,0,
                 "Uma clava grande","é uma baita clava"));
     }
-    private static final CatalogoItens instancia = new CatalogoItens();
+    private static final catItens instancia = new catItens();
 
-    public static CatalogoItens getInstance() {
+    private static catItens getInstance() {
         return instancia;
     }
 
-    public static Item getItem(String id) {
+    public static Item get(String id) {
         getInstance();
         // tratar a exceçãode não existir no catálogo
         Item i = itens.get(id);

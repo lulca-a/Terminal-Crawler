@@ -30,7 +30,14 @@ public class Entidade {
         }else{
             this.dropList = new ArrayList<>(Arrays.asList(drops));
         }
-
+    }
+    public Entidade(Entidade e){
+        this.nome = e.getNome();
+        this.vida = e.getVida();
+        this.dano = e.getDano();
+        this.armadura = e.getArmadura();
+        this.agressivo = e.getAgressivo();
+        this.dropList = e.getDropList();
     }
     @Override
     public String toString(){
@@ -47,7 +54,9 @@ public class Entidade {
     public void getFalas(String titulo) {
         this.falas.get(titulo);
     }
-
+    public boolean getAgressivo(){
+        return this.agressivo;
+    }
     public int getArmadura() {
         return this.armadura;
     }
@@ -59,7 +68,9 @@ public class Entidade {
     public int getDano() {
         return this.dano;
     }
-
+    public ArrayList<Item> getDropList(){
+        return this.dropList;
+    }
     public String getNome() {
         return this.nome;
     }
