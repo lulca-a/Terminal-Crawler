@@ -29,7 +29,9 @@ The project is on very early phases.
 2. Create the combat system
     - [x] create character .class
     - [x] create entity .class
-
+    - [ ] create Entities equipment slots
+    - [ ] create combat function
+    - [ ] 
 3. Create exploration system
     - [ ] FHS, problably
 
@@ -42,6 +44,11 @@ The project is on very early phases.
 6. Create CLI commands
 
 7. Create dropchance system
+
+8. Create game lore
+
+9. Improve documentation
+- [ ] class diagram
 
 ### Technologies
 
